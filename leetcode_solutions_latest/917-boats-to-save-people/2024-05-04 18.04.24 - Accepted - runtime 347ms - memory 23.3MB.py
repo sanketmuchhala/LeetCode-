@@ -1,0 +1,13 @@
+class Solution:
+    def numRescueBoats(self, people, limit):
+        people.sort()
+        res = 0
+        left,right = 0, len(people)-1
+        while left <= right:
+            remaining = limit - people[right]
+            right-=1
+            res+=1
+            if left<=right and remaining>=people[left]:
+                left+=1
+        return res
+
