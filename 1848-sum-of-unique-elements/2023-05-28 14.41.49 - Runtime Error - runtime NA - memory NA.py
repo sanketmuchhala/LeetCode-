@@ -1,0 +1,14 @@
+class Solution:
+    def sumOfUnique(self, nums: List[int]) -> int:
+        uesum = 0 
+        ue = {}
+        for num in nums:
+            if num not in ue:
+                uesum += num
+                ue[num] = 1
+            elif num in ue:
+                if ue[num] == 1:
+                    ue -= uesum
+                ue[num] += 1
+
+        return ue
